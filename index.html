@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librarian Dashboard</title>
+    <link rel="stylesheet" href="dashboardstyle.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            <h2>Library System</h2>
+            <p>Library Management System</p>
+        </div>
+
+        <nav class="side-menu">
+           <a href="#" class="active">Dashboard</a>
+            <a href="#">Home</a>
+            <a href="#">Book Catalog</a>
+            <a href="#">Book Detail</a>
+            <a href="#">Borrowing History</a>
+            <a href="#">Member Dashboard</a>
+            <a href="#">Return Book</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+
+        <!-- Header -->
+        <header class="header">
+
+            <div class="left-header">
+                <button class="menu" id="menuBtn">☰</button>
+            </div>
+
+            <div class="right-header">
+                <button class="notification">🔔</button>
+
+                <div class="profile">
+                    <span>👤</span>
+                    <p>Librarian</p>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <!-- ===== Dashboard cards ===== -->
+            <section id="dashboard">
+
+                <div class="page-title">
+                    <h1>Librarian Dashboard</h1>
+                </div>
+
+                <div class="container">
+
+                    <div class="card">
+                        <div class="icon">📚</div>
+                        <div>
+                            <h2 id="totalBooks">0</h2>
+                            <p>Total Books</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="icon">📖</div>
+                        <div>
+                            <h2 id="totalIssued">0</h2>
+                            <p>Books Issued</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="icon">⏰</div>
+                        <div>
+                            <h2 id="totalOverdue">0</h2>
+                            <p>Overdue Books</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="icon">💰</div>
+                        <div>
+                            <h2 id="totalFines">0 EGP</h2>
+                            <p>Total Fines</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ===== Manage books ===== -->
+            <section id="manage-books" class="box">
+
+                <h2 id="formTitle">Add New Book</h2>
+
+                <!-- Form (used for adding and updating) -->
+                <div class="form">
+
+                    <div class="form-group">
+                        <label for="title">Book Title</label>
+                        <input type="text" id="title" placeholder="e.g. Clean Code">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="author">Author</label>
+                        <input type="text" id="author" placeholder="e.g. Robert Martin">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <input type="text" id="category" placeholder="e.g. Programming">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" id="quantity" placeholder="e.g. 5" min="1">
+                    </div>
+
+                    <div class="form-buttons">
+                        <button id="cancelBtn" class="btn btn-gray hidden">Cancel</button>
+                        <button id="saveBtn" class="btn btn-gold">Add Book</button>
+                    </div>
+
+                </div>
+
+                <p id="message" class="message"></p>
+
+                <h2>All Books</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="booksTable"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- ===== Overdue books ===== -->
+            <section id="overdue" class="box">
+
+                <h2>Overdue Books</h2>
+                <p class="note">Fine = 5 EGP for each late day.</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Member</th>
+                                <th>Book</th>
+                                <th>Due Date</th>
+                                <th>Days Late</th>
+                                <th>Fine</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="overdueTable"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Library Management System</p>
+        </footer>
+
+    </div>
+
+    <script src="dashboardjs.js"></script>
+
+</body>
+</html>
