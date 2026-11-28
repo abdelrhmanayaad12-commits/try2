@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Library Dashboard</title>
+
+    <link rel="stylesheet" href="dashboardstyle.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="" alt="Library Logo">
+            <h2>Library System</h2>
+            <p>Library Management System</p>
+        </div>
+
+        <nav class="side-menu">
+            <a href="#" class="active">Dashboard</a>
+            <a href="#">Home</a>
+            <a href="#">Book Catalog</a>
+            <a href="#">Book Detail</a>
+            <a href="#">Borrowing History</a>
+            <a href="#">Member Dashboard</a>
+            <a href="#">Return Book</a>
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN LAYOUT -->
+    <div class="main-layout">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div class="left-header">
+                <button class="menu" id="menuBtn">☰</button>
+            </div>
+
+            <div class="right-header">
+
+                <button class="notification">🔔</button>
+
+                <div class="profile">
+                    <span>👤</span>
+                    <p>Librarian</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+        <main class="content">
+
+            <!-- PAGE TITLE -->
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+
+
+            <!-- DASHBOARD AREA -->
+            <section class="dashboard-area">
+
+                <!-- LEFT SECTION -->
+                <div class="left-content">
+
+                    <!-- CARDS -->
+                    <div class="container">
+
+                        <div class="card">
+                            <div class="icon">📚</div>
+                            <div>
+                                <h2>50</h2>
+                                <p>Total Book Issue</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="icon">👍</div>
+                            <div>
+                                <h2>15</h2>
+                                <p>Total Book Returned</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="icon">👎</div>
+                            <div>
+                                <h2>35</h2>
+                                <p>Total Book Not Returned</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="icon">$</div>
+                            <div>
+                                <h2>1500</h2>
+                                <p>Total Fines Received</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="icon">📚</div>
+                            <div>
+                                <h2>50</h2>
+                                <p>Total Books</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="icon">👤</div>
+                            <div>
+                                <h2>10</h2>
+                                <p>Total Authors</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="icon">📖</div>
+                            <div>
+                                <h2>5</h2>
+                                <p>Total Categories</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="icon">🗄️</div>
+                            <div>
+                                <h2>2</h2>
+                                <p>Total Location Racks</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- RESULT CHART -->
+                    <div class="result-card">
+
+                        <div class="result-header">
+                            <h2>Result</h2>
+
+                            <button class="check-btn" id="chartBtn">
+                                Check Now
+                            </button>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="resultChart"></canvas>
+                        </div>
+
+                        <div class="chart-legend" id="chartLegend">
+
+                            <span>
+                                <i class="orange"></i>
+                                2024
+                            </span>
+
+                            <span>
+                                <i class="blue"></i>
+                                2025
+                            </span>
+
+                            <span>
+                                <i class="gray"></i>
+                                2026
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SECTION -->
+                <div class="right-content">
+
+                    <!-- STATISTICS CARD -->
+                    <div class="statistics-card">
+
+                        <div class="progress-circle">
+
+                            <div class="progress-value">
+                                <span id="percentage">30%</span>
+                            </div>
+
+                        </div>
+
+                        <div class="stats-list">
+                            <p>Books Availability</p>
+                            <p>Books Borrowed</p>
+                            <p>Books Returned</p>
+                            <p>Books Overdue</p>
+                        </div>
+
+                        <button class="check-btn" id="checkBtn">
+                            Check Now
+                        </button>
+
+                        <p class="stats-message" id="statsMessage"></p>
+
+                    </div>
+
+
+                    <!-- POPULAR BOOKS -->
+                    <div class="popular-books">
+
+                        <div class="popular-header">
+                            <h2>Popular Books</h2>
+                            <span>Top 3</span>
+                        </div>
+
+                        <div class="books-row">
+
+                            <div class="book-item">
+
+                                <img
+                                    src="https://covers.openlibrary.org/b/isbn/9780140328721-M.jpg"
+                                    alt="Matilda">
+
+                                <div class="book-info">
+                                    <h3>Matilda</h3>
+                                    <p>Roald Dahl</p>
+                                    <span>45 Borrowings</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="book-item">
+
+                                <img
+                                    src="https://covers.openlibrary.org/b/isbn/9780743273565-M.jpg"
+                                    alt="The Great Gatsby">
+
+                                <div class="book-info">
+                                    <h3>The Great Gatsby</h3>
+                                    <p>F. Scott Fitzgerald</p>
+                                    <span>38 Borrowings</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="book-item">
+
+                                <img
+                                    src="https://covers.openlibrary.org/b/isbn/9780061120084-M.jpg"
+                                    alt="To Kill a Mockingbird">
+
+                                <div class="book-info">
+                                    <h3>To Kill a Mockingbird</h3>
+                                    <p>Harper Lee</p>
+                                    <span>32 Borrowings</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>Library Management System © 2026</p>
+        </footer>
+
+    </div>
+
+
+    <script src="dashboardjs.js"></script>
+
+</body>
+</html>

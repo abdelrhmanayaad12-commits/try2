@@ -1,0 +1,912 @@
+/* GLOBAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --main-color: #FFFFFF;
+    --secondary-color: #1E293B;
+    --accent-color: #C9A227;
+    --background-color: #F8FAFC;
+    --text-color: #1F2937;
+    --secondary-text: #64748B;
+
+    --chart-orange: #F59E0B;
+    --chart-blue: #193B5B;
+    --chart-gray: #64748B;
+}
+
+body {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background-color: var(--secondary-color);
+    color: var(--main-color);
+    padding: 20px;
+    flex-shrink: 0;
+    transition: 0.3s ease;
+}
+
+.logo {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.logo img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.logo h2 {
+    margin: 10px 0;
+    font-size: 22px;
+}
+
+.logo p {
+    font-size: 13px;
+    color: #CBD5E1;
+}
+
+
+/* SIDEBAR MENU */
+
+.side-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.side-menu a {
+    text-decoration: none;
+    color: var(--main-color);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.side-menu a:hover {
+    background-color: #334155;
+    color: var(--accent-color);
+}
+
+.side-menu a.active {
+    background-color: var(--accent-color);
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+
+/* MAIN LAYOUT */
+
+.main-layout {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* HEADER */
+
+.header {
+    height: 75px;
+    width: 100%;
+    flex-shrink: 0;
+    background-color: var(--main-color);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 25px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.left-header,
+.right-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.menu,
+.notification {
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--secondary-color);
+    transition: 0.3s;
+}
+
+.menu:hover,
+.notification:hover {
+    color: var(--accent-color);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--secondary-color);
+    cursor: pointer;
+}
+
+.profile p {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* MAIN CONTENT */
+
+.content {
+    padding: 25px;
+    width: 100%;
+    flex: 1;
+    min-width: 0;
+}
+
+.page-title {
+    border-bottom: 3px solid var(--accent-color);
+    width: fit-content;
+    padding-bottom: 8px;
+    margin-bottom: 25px;
+}
+
+.page-title h1 {
+    font-size: 32px;
+    color: var(--secondary-color);
+}
+
+
+/* DASHBOARD AREA */
+
+.dashboard-area {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+}
+
+.left-content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.right-content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* DASHBOARD CARDS */
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 85px;
+
+    padding: 12px;
+
+    background-color: var(--secondary-color);
+    border-radius: 10px;
+    border-bottom: 3px solid var(--accent-color);
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* CARD ICONS */
+
+.icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+
+    background-color: #334155;
+    color: var(--main-color);
+
+    border-radius: 9px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 21px;
+}
+
+
+/* CARD NUMBERS */
+
+.card h2 {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--main-color);
+    margin-bottom: 4px;
+}
+
+.card p {
+    font-size: 13px;
+    color: #CBD5E1;
+    line-height: 1.5;
+}
+
+
+/* STATISTICS CARD */
+
+.statistics-card {
+    background-color: var(--main-color);
+    width: 100%;
+    min-height: 470px;
+
+    padding: 25px 20px;
+
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+
+/* PROGRESS CIRCLE */
+
+.progress-circle {
+    width: 190px;
+    height: 190px;
+    min-width: 190px;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    margin: 0 auto 25px;
+}
+
+.progress-value {
+    position: relative;
+    z-index: 1;
+
+    width: 140px;
+    height: 140px;
+
+    background-color: var(--main-color);
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-value span {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+
+/* STATISTICS LIST */
+
+.stats-list {
+    width: 100%;
+    text-align: center;
+}
+
+.stats-list p {
+    padding: 14px 5px;
+    border-bottom: 1px solid #E2E8F0;
+
+    color: var(--secondary-text);
+    font-size: 14px;
+}
+
+.stats-list p:last-child {
+    border-bottom: none;
+}
+
+
+/* CHECK BUTTON */
+
+.check-btn {
+    background-color: var(--chart-orange);
+    color: white;
+
+    border: none;
+    padding: 12px 25px;
+
+    border-radius: 8px;
+    font-size: 14px;
+
+    cursor: pointer;
+    margin-top: 20px;
+
+    transition: 0.3s;
+}
+
+.check-btn:hover {
+    background-color: #D97706;
+    transform: translateY(-2px);
+}
+
+.stats-message {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #16A34A;
+    text-align: center;
+}
+
+
+/* RESULT CARD */
+
+.result-card {
+    background-color: var(--main-color);
+
+    width: 100%;
+    min-height: 350px;
+
+    padding: 22px;
+    margin-top: 20px;
+
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* RESULT HEADER */
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 15px;
+}
+
+.result-header h2 {
+    color: var(--secondary-color);
+    font-size: 22px;
+}
+
+
+/* CHART CONTAINER */
+
+.chart-container {
+    width: 100%;
+    height: 250px;
+    position: relative;
+}
+
+.chart-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* CHART LEGEND */
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 25px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 13px;
+    color: var(--secondary-text);
+}
+
+.chart-legend i {
+    width: 12px;
+    height: 12px;
+    display: inline-block;
+    border-radius: 2px;
+}
+
+.chart-legend .orange {
+    background-color: var(--chart-orange);
+}
+
+.chart-legend .blue {
+    background-color: var(--chart-blue);
+}
+
+.chart-legend .gray {
+    background-color: var(--chart-gray);
+}
+
+
+/* POPULAR BOOKS */
+
+.popular-books {
+    width: 100%;
+    background-color: var(--main-color);
+
+    padding: 18px;
+    margin-top: 20px;
+
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.popular-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.popular-header h2 {
+    font-size: 19px;
+    color: var(--secondary-color);
+}
+
+.popular-header span {
+    background-color: #FEF3C7;
+    color: #B45309;
+
+    padding: 5px 9px;
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+/* BOOKS ROW */
+
+.books-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+
+/* BOOK ITEM */
+
+.book-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    min-width: 0;
+    padding: 8px 4px;
+    border: none;
+    gap: 9px;
+}
+
+.book-item img {
+    width: 55px;
+    height: 75px;
+
+    object-fit: cover;
+    border-radius: 5px;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.book-info {
+    width: 100%;
+    min-width: 0;
+}
+
+.book-info h3 {
+    font-size: 12px;
+    line-height: 1.4;
+
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+
+    overflow-wrap: anywhere;
+}
+
+.book-info p {
+    font-size: 10px;
+    line-height: 1.4;
+
+    color: var(--secondary-text);
+    margin-bottom: 7px;
+}
+
+.book-info span {
+    display: block;
+
+    font-size: 10px;
+    line-height: 1.4;
+
+    color: #D97706;
+    font-weight: bold;
+}
+
+
+/* FOOTER */
+
+.footer {
+    padding: 20px;
+    text-align: center;
+    color: var(--secondary-text);
+    font-size: 13px;
+    margin-top: auto;
+}
+
+
+/* SIDEBAR COLLAPSED */
+
+.sidebar-collapsed .sidebar {
+    width: 80px;
+    padding: 15px 10px;
+}
+
+.sidebar-collapsed .logo h2,
+.sidebar-collapsed .logo p,
+.sidebar-collapsed .side-menu a {
+    font-size: 0;
+}
+
+.sidebar-collapsed .logo img {
+    width: 45px;
+    height: 45px;
+}
+
+.sidebar-collapsed .side-menu a {
+    padding: 12px 5px;
+}
+
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 210px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .dashboard-area {
+        grid-template-columns: minmax(0, 1fr) 250px;
+        gap: 15px;
+    }
+
+    .card {
+        min-height: 80px;
+    }
+
+    .card h2 {
+        font-size: 21px;
+    }
+
+    .statistics-card {
+        padding: 20px 15px;
+    }
+
+    .progress-circle {
+        width: 160px;
+        height: 160px;
+        min-width: 160px;
+    }
+
+    .progress-value {
+        width: 115px;
+        height: 115px;
+    }
+
+    .popular-books {
+        padding: 14px;
+    }
+
+    .books-row {
+        gap: 5px;
+    }
+
+    .book-item img {
+        width: 48px;
+        height: 66px;
+    }
+}
+
+
+/* SMALL SCREEN RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .dashboard-area {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .statistics-card {
+        min-height: 400px;
+    }
+
+    .right-content {
+        width: 100%;
+    }
+
+    .result-card {
+        margin-top: 20px;
+    }
+
+    .popular-books {
+        margin-top: 20px;
+    }
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .logo {
+        padding-bottom: 15px;
+    }
+
+    .logo img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .logo h2 {
+        font-size: 19px;
+    }
+
+    .side-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 15px;
+    }
+
+    .side-menu a {
+        text-align: center;
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+
+    .main-layout {
+        width: 100%;
+    }
+
+    .header {
+        height: 65px;
+        padding: 0 15px;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .page-title {
+        margin-bottom: 20px;
+    }
+
+    .page-title h1 {
+        font-size: 26px;
+    }
+
+    .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .card {
+        min-height: 75px;
+        padding: 9px;
+        gap: 8px;
+    }
+
+    .icon {
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+        font-size: 17px;
+    }
+
+    .card h2 {
+        font-size: 19px;
+    }
+
+    .card p {
+        font-size: 11px;
+    }
+
+    .statistics-card {
+        width: 100%;
+        min-height: 400px;
+        padding: 25px 20px;
+    }
+
+    .progress-circle {
+        width: 160px;
+        height: 160px;
+        min-width: 160px;
+    }
+
+    .progress-value {
+        width: 115px;
+        height: 115px;
+    }
+
+    .progress-value span {
+        font-size: 25px;
+    }
+
+    .result-card {
+        padding: 15px;
+        min-height: 300px;
+    }
+
+    .result-header h2 {
+        font-size: 19px;
+    }
+
+    .chart-container {
+        height: 220px;
+    }
+
+    .chart-legend {
+        gap: 12px;
+    }
+
+    .popular-books {
+        padding: 15px;
+    }
+
+    .popular-header h2 {
+        font-size: 17px;
+    }
+
+    .books-row {
+        gap: 5px;
+    }
+
+    .book-item {
+        padding: 8px 2px;
+        gap: 8px;
+    }
+
+    .book-item img {
+        width: 48px;
+        height: 65px;
+    }
+
+    .book-info h3 {
+        font-size: 11px;
+    }
+
+    .book-info p {
+        font-size: 9px;
+    }
+
+    .book-info span {
+        font-size: 9px;
+    }
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 400px) {
+
+    .card {
+        min-height: 70px;
+        gap: 6px;
+        padding: 7px;
+    }
+
+    .icon {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        font-size: 15px;
+    }
+
+    .card h2 {
+        font-size: 17px;
+    }
+
+    .card p {
+        font-size: 10px;
+    }
+
+    .progress-circle {
+        width: 140px;
+        height: 140px;
+        min-width: 140px;
+    }
+
+    .progress-value {
+        width: 100px;
+        height: 100px;
+    }
+
+    .books-row {
+        grid-template-columns: 1fr;
+    }
+
+    .book-item {
+        flex-direction: row;
+        text-align: left;
+        justify-content: flex-start;
+
+        border-bottom: 1px solid #E2E8F0;
+        padding: 10px 2px;
+    }
+
+    .book-item:last-child {
+        border-bottom: none;
+    }
+
+    .book-item img {
+        width: 45px;
+        height: 62px;
+    }
+}
